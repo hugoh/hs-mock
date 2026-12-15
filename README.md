@@ -99,7 +99,7 @@ comment on why, when it is:
 
 ```sh
 mise run test          # specs, plus the rock built and required from its own tree
-mise run docs          # build the API page into docs/ from the annotations
+mise run pages-build   # build the documentation site into site/
 mise run vendor 1.1.1  # refresh vendored fnutils and inspect
 ```
 

@@ -1,0 +1,35 @@
+.badge {
+  display: inline-block;
+  margin-right: 0.4em;
+  padding: 0 0.35em;
+  border-radius: 0.2rem;
+  font: 600 0.7em/1.6 var(--md-code-font-family, monospace);
+  vertical-align: middle;
+}
+
+.badge-func {
+  color: #06b6d4;
+  background: #06b6d41f;
+}
+
+.badge-func::after {
+  content: "func";
+}
+
+.badge-var {
+  color: #3b82f6;
+  background: #3b82f61f;
+}
+
+.badge-var::after {
+  content: "var";
+}
+
+.badge-meth {
+  color: #8b5cf6;
+  background: #8b5cf61f;
+}
+
+.badge-meth::after {
+  content: "meth";
+}
