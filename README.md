@@ -1,7 +1,7 @@
 # hs-mock
 
 [![LuaRocks](https://img.shields.io/luarocks/v/hugoh/hs-mock)](https://luarocks.org/modules/hugoh/hs-mock)
-[![API docs](https://img.shields.io/badge/docs-API-blue)](https://hugoh.github.io/hs-mock/)
+[![API docs](https://img.shields.io/badge/docs-API-blue)](https://hs-mock.larve.net/)
 
 A mock of the [Hammerspoon](https://www.hammerspoon.org/) `hs` global for
 testing Spoons under [busted](https://lunarmodules.github.io/busted/).
@@ -74,7 +74,7 @@ end)
 
 ## API
 
-The [API reference](https://hugoh.github.io/hs-mock/) lists what is mocked and
+The [API reference](https://hs-mock.larve.net/) lists what is mocked and
 every `ctl` test control. It is generated from the
 [LuaLS](https://luals.github.io/) annotations in `lua/hs_mock.lua`, so editors
 running LuaLS also complete and type-check `ctl` once the install tree is on

@@ -3,6 +3,7 @@ site_name = "hs-mock"
 site_description = "Mock of the Hammerspoon hs global for testing Spoons under busted"
 repo_url = "https://github.com/hugoh/hs-mock"
 repo_name = "hugoh/hs-mock"
+site_url = "https://hs-mock.larve.net/"
 docs_dir = "src"
 site_dir = "site"
 extra_css = ["badges.css"]
