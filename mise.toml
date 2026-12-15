@@ -4,7 +4,6 @@ lua = "5.4"
 "aqua:Kampfkarren/selene" = "0.33.0"
 stylua = "2.6.0"
 "aqua:LuaLS/lua-language-server" = "3.19.2"
-"aqua:jgm/pandoc" = "3.14"
 uv = "0.13.13"
 jactionlint = "2.7.0"
 pinact = "5.0.2"
@@ -35,25 +34,23 @@ lua -e "package.path = '$tree/share/lua/5.4/?.lua'; require('hs_mock').new()"
 echo "hs-mock rock OK"
 """
 
-[tasks.docs]
-description = "Build the API reference page into docs/ from the LuaLS annotations"
+[tasks.pages-build]
+description = "Build the documentation site into site/ from the README and the LuaLS annotations"
 run = """
 set -e
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
+mkdir "$work/src"
 lua-language-server --doc="$PWD/lua" --doc_out_path="$work" --logpath="$work/log" >/dev/null
 lua scripts/api-md.lua "$work/doc.md" "$work/api.md"
-mkdir -p docs
-cp scripts/docs.css docs/docs.css
-pandoc "$work/api.md" --standalone --toc --toc-depth=1 --syntax-highlighting=breezedark \\
-  --css=https://cdn.jsdelivr.net/npm/@anyblades/blades@3/css/blades.min.css \\
-  --css=docs.css \\
-  --metadata title="hs-mock API" \\
-  --metadata description="Mock of the Hammerspoon hs global for testing Spoons under busted" \\
-  -o docs/index.html
-sed -i.bak 's|<h1 class="title">hs-mock API</h1>|&<p class="repo-link"><a href="https://github.com/hugoh/hs-mock">GitHub repository</a></p>|' docs/index.html
-rm docs/index.html.bak
-echo "docs/index.html"
+front='---\\nhide:\\n  - navigation\\n---\\n\\n'
+{ printf -- "$front"; cat README.md; } >"$work/src/index.md"
+{ printf -- "$front"; cat "$work/api.md"; } >"$work/src/api.md"
+cp scripts/badges.css "$work/src/"
+cp scripts/zensical.toml "$work/"
+(cd "$work" && uvx --from 'zensical>=0.1.6' zensical build --clean --strict)
+rm -rf site
+cp -r "$work/site" site
 """
 
 [tasks.vendor]
