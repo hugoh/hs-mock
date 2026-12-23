@@ -52,10 +52,15 @@ jobs:
       - uses: hugoh/gh-workflows/setup@a685ca182ddd031c5e2855e0d4d0a806725a365f # v1.50.2
       - run: mise run test
 
+  site:
+    uses: hugoh/gh-workflows/.github/workflows/pages-build.yml@dc97bc8767de1fb20116293aa7fcb20fcdcf81df # v1.54.0
+    permissions:
+      contents: read
+
   # The single required status check, and all that release waits on.
   ci-gate:
     if: always()
-    needs: [hk, test]
+    needs: [hk, test, site]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions: {}
@@ -102,3 +107,11 @@ jobs:
           version="${TAG#v}"
           luarocks new_version hs-mock-scm-1.rockspec "$version" --tag="$TAG"
           luarocks upload "hs-mock-$version-1.rockspec" --api-key="$LUAROCKS_API_KEY"
+
+  pages:
+    needs: ci-gate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    uses: hugoh/gh-workflows/.github/workflows/pages-deploy.yml@dc97bc8767de1fb20116293aa7fcb20fcdcf81df # v1.54.0
+    permissions:
+      pages: write
+      id-token: write
