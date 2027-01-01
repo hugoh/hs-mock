@@ -1,6 +1,5 @@
 # hs-mock
 
-> [!IMPORTANT]
 > [Hammerspoon 2](https://github.com/Hammerspoon/Hammerspoon2) has been released.
 > This repository is for Hammerspoon 1 and is no longer maintained.
 > Use [hs2-mock](https://github.com/hugoh/hs2-mock) instead.
