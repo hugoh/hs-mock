@@ -1,5 +1,10 @@
 # hs-mock
 
+> [!IMPORTANT]
+> [Hammerspoon 2](https://github.com/Hammerspoon/Hammerspoon2) has been released.
+> This repository is for Hammerspoon 1 and is no longer maintained.
+> Use [hs2-mock](https://github.com/hugoh/hs2-mock) instead.
+
 [![LuaRocks](https://img.shields.io/luarocks/v/hugoh/hs-mock)](https://luarocks.org/modules/hugoh/hs-mock)
 [![API docs](https://img.shields.io/badge/docs-API-blue)](https://hs-mock.larve.net/)
 
